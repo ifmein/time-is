@@ -1,14 +1,14 @@
-import type { Context } from 'hono'
-import { CITIES, getCityOffset } from '../lib/cities'
+import type { Context } from 'hono';
+import { CITIES, getCityOffset } from '../lib/cities';
 
 export function citiesPage(c: Context) {
-  const groups: Record<string, typeof CITIES> = {}
+  const groups: Record<string, typeof CITIES> = {};
   for (const city of CITIES) {
-    const letter = city.nameEn[0].toUpperCase()
-    if (!groups[letter]) groups[letter] = []
-    groups[letter].push(city)
+    const letter = city.nameEn[0].toUpperCase();
+    if (!groups[letter]) groups[letter] = [];
+    groups[letter].push(city);
   }
-  const letters = Object.keys(groups).sort()
+  const letters = Object.keys(groups).sort();
 
   return c.render(
     <>
@@ -19,13 +19,15 @@ export function citiesPage(c: Context) {
       <main class="directory">
         <input id="city-search" type="text" placeholder="搜索城市..." class="city-search" />
         <nav class="letter-index" id="letter-index">
-          {letters.map(l => <a href={`#${l}`}>{l}</a>)}
+          {letters.map((l) => (
+            <a href={`#${l}`}>{l}</a>
+          ))}
         </nav>
         <div class="dir-list" id="dir-list">
-          {letters.map(l => (
+          {letters.map((l) => (
             <div class="dir-group">
               <h2 id={l}>{l}</h2>
-              {groups[l].map(city => (
+              {groups[l].map((city) => (
                 <div class="dir-city" data-tz={city.tz}>
                   <a href={`/city/${city.nameEn.toLowerCase().replace(/\s+/g, '-')}`}>
                     {city.name} {city.nameEn}
@@ -40,6 +42,6 @@ export function citiesPage(c: Context) {
       </main>
       <script src="/static/citydir.js"></script>
     </>,
-    { title: '城市目录 — Time.is' }
-  )
+    { title: '城市目录 — Time.is' },
+  );
 }

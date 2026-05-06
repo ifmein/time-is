@@ -1,10 +1,10 @@
 export interface City {
-  name: string
-  nameEn: string
-  tz: string
-  country: string
-  lat?: number
-  lng?: number
+  name: string;
+  nameEn: string;
+  tz: string;
+  country: string;
+  lat?: number;
+  lng?: number;
 }
 
 export const CITIES: City[] = [
@@ -92,11 +92,9 @@ export const CITIES: City[] = [
   { name: '华沙', nameEn: 'Warsaw', tz: 'Europe/Warsaw', country: 'Poland' },
   { name: '华盛顿', nameEn: 'Washington DC', tz: 'America/New_York', country: 'USA' },
   { name: '苏黎世', nameEn: 'Zurich', tz: 'Europe/Zurich', country: 'Switzerland' },
-]
+];
 
-export const FEATURED = CITIES.filter(c =>
-  ['Tokyo', 'Beijing', 'Paris', 'London', 'New York', 'Sydney', 'Dubai', 'Moscow'].includes(c.nameEn)
-)
+export const FEATURED = CITIES.filter((c) => ['Tokyo', 'Beijing', 'Paris', 'London', 'New York', 'Sydney', 'Dubai', 'Moscow'].includes(c.nameEn));
 
 export function getCityTime(city: City, now: Date) {
   return now.toLocaleTimeString('zh-CN', {
@@ -105,13 +103,13 @@ export function getCityTime(city: City, now: Date) {
     minute: '2-digit',
     second: '2-digit',
     hour12: false,
-  })
+  });
 }
 
 export function getCityOffset(city: City, now: Date) {
-  const utcStr = now.toLocaleString('en-US', { timeZone: 'UTC' })
-  const cityStr = now.toLocaleString('en-US', { timeZone: city.tz })
-  const diff = (new Date(cityStr).getTime() - new Date(utcStr).getTime()) / 3600000
-  const sign = diff >= 0 ? '+' : ''
-  return `UTC${sign}${diff}`
+  const utcStr = now.toLocaleString('en-US', { timeZone: 'UTC' });
+  const cityStr = now.toLocaleString('en-US', { timeZone: city.tz });
+  const diff = (new Date(cityStr).getTime() - new Date(utcStr).getTime()) / 3600000;
+  const sign = diff >= 0 ? '+' : '';
+  return `UTC${sign}${diff}`;
 }

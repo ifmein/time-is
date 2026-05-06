@@ -1,4 +1,4 @@
-import type { Context } from 'hono'
+import type { Context } from 'hono';
 
 export function toolsPage(c: Context) {
   return c.render(
@@ -10,7 +10,9 @@ export function toolsPage(c: Context) {
       <main class="tools">
         <section class="tool-card">
           <h2>倒计时</h2>
-          <div id="cd-display" class="tool-display">00:00:00</div>
+          <div id="cd-display" class="tool-display">
+            00:00:00
+          </div>
           <div class="tool-controls">
             <input id="cd-input" type="text" placeholder="HH:MM:SS 或 秒数" />
             <button id="cd-start">开始</button>
@@ -20,7 +22,9 @@ export function toolsPage(c: Context) {
 
         <section class="tool-card">
           <h2>秒表</h2>
-          <div id="sw-display" class="tool-display">00:00.00</div>
+          <div id="sw-display" class="tool-display">
+            00:00.00
+          </div>
           <div class="tool-controls">
             <button id="sw-start">开始</button>
             <button id="sw-stop">停止</button>
@@ -46,6 +50,6 @@ export function toolsPage(c: Context) {
       </main>
       <script src="/static/tools.js"></script>
     </>,
-    { title: '工具 — Time.is' }
-  )
+    { title: '工具 — Time.is' },
+  );
 }

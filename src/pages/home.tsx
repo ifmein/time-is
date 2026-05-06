@@ -1,5 +1,5 @@
-import type { Context } from 'hono'
-import { FEATURED } from '../lib/cities'
+import type { Context } from 'hono';
+import { FEATURED } from '../lib/cities';
 
 export function homePage(c: Context) {
   return c.render(
@@ -11,7 +11,7 @@ export function homePage(c: Context) {
         <div id="sun" class="sun-info"></div>
         <p id="sync"></p>
         <div class="cities" id="cities">
-          {FEATURED.map(city => (
+          {FEATURED.map((city) => (
             <div class="city" data-tz={city.tz}>
               <div class="city-name">{city.name}</div>
               <div class="city-time">--:--</div>
@@ -25,6 +25,6 @@ export function homePage(c: Context) {
       </main>
       <script src="/static/app.js"></script>
     </>,
-    { title: 'Time.is — 精确时间' }
-  )
+    { title: 'Time.is — 精确时间' },
+  );
 }
